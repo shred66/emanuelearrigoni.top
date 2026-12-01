@@ -1,0 +1,392 @@
+/* ==========================================================================
+   EMANUELE ARRIGONI — style.css
+   --------------------------------------------------------------------------
+   1. Variabili (colori, font, misure)  ← per cambiare l'aspetto, parti da qui
+   2. Base
+   3. Componenti condivisi (intestazione colonna, menu, pulsante tema)
+   4. Homepage (3 colonne: info / opere / CV)
+   5. Pagina progetto (testo + galleria)
+   6. Carosello immagini
+   ========================================================================== */
+
+
+/* 1. VARIABILI ------------------------------------------------------------ */
+
+:root {
+  --bg: #faf9f5;             /* sfondo */
+  --fg: #111111;             /* titoli, icone */
+  --text: #222222;           /* testo principale */
+  --muted: #6b6b6b;          /* testo secondario (date, didascalie) */
+  --border: rgba(0, 0, 0, 0.12);
+  --accent: #0000ff;         /* avvisi "under construction" */
+  --menu-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  --scrollbar: rgba(0, 0, 0, 0.18);
+
+  --font: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --pad: 1.5rem;             /* margine interno delle colonne */
+  --header-h: 54px;          /* altezza di TUTTE le intestazioni (home e progetti) */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 0.25s;
+}
+
+/* Tema scuro: cambia solo i valori delle variabili */
+html.dark {
+  --bg: #000000;
+  --fg: #f3f4f6;
+  --text: #d1d5db;
+  --muted: #9ca3af;
+  --border: rgba(255, 255, 255, 0.15);
+  --menu-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+  --scrollbar: rgba(255, 255, 255, 0.2);
+  --accent: #7b93ff;
+}
+
+
+/* 2. BASE ----------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1, h2, h3, h4, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+img { display: block; max-width: 100%; height: auto; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity var(--dur) var(--ease);
+}
+a:hover { opacity: 0.55; }
+
+::selection { background: var(--fg); color: var(--bg); }
+
+/* Testo nascosto ma letto da screen reader e motori di ricerca */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Avviso tipo "WEBSITE CURRENTLY UNDER CONSTRUCTION" — basta eliminare il <p> */
+.notice {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.notice--small { font-size: 1.125rem; }
+
+/* Colonne con scroll indipendente: barra di scorrimento sottile */
+.scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar) transparent;
+}
+.scroll::-webkit-scrollbar { width: 3px; }
+.scroll::-webkit-scrollbar-thumb { background: var(--scrollbar); }
+
+
+/* 3. COMPONENTI CONDIVISI ------------------------------------------------- */
+
+/* Intestazione di ogni colonna (es. "SELECTED WORKS" + menu) */
+.col-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--header-h);
+  padding: 0 var(--pad);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.col-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+
+/* Pulsante quadrato (menu e tema) */
+.square-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--fg);
+  color: var(--fg);
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.square-btn:hover { background: var(--fg); color: var(--bg); transform: scale(1.05); }
+.square-btn:active { transform: scale(0.96); }
+
+/* Menu a tendina (icona a 3 linee) */
+.menu { position: relative; }
+
+.menu-lines {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 13px;
+  height: 9px;
+}
+.menu-lines span { display: block; height: 1.5px; background: currentColor; }
+
+.menu-list {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 50;
+  min-width: 190px;
+  margin-top: 6px;
+  padding: 0.4rem 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--menu-shadow);
+}
+.menu.is-open .menu-list { display: block; animation: menu-in var(--dur) var(--ease); }
+
+.menu-list a {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 1.25rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), padding-left var(--dur) var(--ease);
+}
+.menu-list a::after { content: "→"; transition: transform var(--dur) var(--ease); }
+.menu-list a:hover,
+.menu-list a:focus { background: var(--fg); color: var(--bg); padding-left: 1.5rem; opacity: 1; }
+.menu-list a:hover::after { transform: translateX(3px); }
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Pulsante tema chiaro/scuro (fisso in alto a destra) */
+.theme-toggle {
+  position: fixed;
+  top: calc((var(--header-h) - 26px) / 2);   /* centrato nell'intestazione */
+  right: var(--pad);
+  z-index: 100;
+}
+.theme-toggle svg {
+  width: 13px; height: 13px;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.theme-toggle .icon-sun { display: none; }
+html.dark .theme-toggle .icon-sun { display: block; }
+html.dark .theme-toggle .icon-moon { display: none; }
+
+/* In homepage il pulsante sta a sinistra del menu della colonna */
+.page-home .theme-toggle { right: calc(var(--pad) + 26px + 10px); }
+
+
+/* 4. HOMEPAGE ------------------------------------------------------------- */
+
+/* Mobile: colonne una sotto l'altra */
+.columns { display: grid; grid-template-columns: 1fr; }
+.columns > .col { border-bottom: 1px solid var(--border); }
+.col-body { padding: var(--pad); }
+
+/* Tablet: info + opere affiancate, CV sotto */
+@media (min-width: 768px) {
+  .columns { grid-template-columns: 1fr 2fr; }
+  .col--cv { grid-column: 1 / -1; }
+  .col--info { border-right: 1px solid var(--border); }
+}
+
+/* Desktop: 3 colonne a tutta altezza, ognuna scorre da sola */
+@media (min-width: 992px) {
+  .columns { grid-template-columns: 1fr 2fr 1fr; height: 100vh; }
+  .columns > .col { height: 100vh; border-bottom: 0; }
+  .col--cv { grid-column: auto; }
+  .col--works { border-right: 1px solid var(--border); }
+}
+
+/* Colonna info */
+.info p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+.contacts {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.contacts p { margin-bottom: 0.5rem; }
+
+/* Colonna opere */
+.work-item { margin-bottom: 3rem; }
+.work-item img { width: 100%; }
+.work-title {
+  margin: 1.5rem 0 0.25rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--fg);
+}
+.work-date { font-size: 0.875rem; color: var(--muted); }
+
+/* Colonna CV */
+.cv-section {
+  margin-bottom: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+.cv-section:first-child { padding-top: 0; border-top: 0; }
+
+.cv-title {
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.cv-subtitle {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+/* Una voce del CV: anno a sinistra, testo a destra */
+.cv-entry {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.cv-entry p { margin-bottom: 0.5rem; }
+.cv-entry p:last-child { margin-bottom: 0; }
+
+
+/* 5. PAGINA PROGETTO ------------------------------------------------------ */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  height: var(--header-h);
+  padding: 0 var(--pad);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.topbar a {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg);
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.topbar a:hover { opacity: 0.6; transform: translateX(2px); }
+
+.project { display: grid; grid-template-columns: 1fr; }
+.project-col { padding: var(--pad); }
+
+@media (min-width: 768px) {
+  .project { grid-template-columns: 1fr 1fr; }
+  .project-col { height: calc(100vh - var(--header-h)); }
+  .project-col--text { border-right: 1px solid var(--border); }
+}
+@media (min-width: 992px) {
+  .project-col { padding: 3rem; }
+}
+
+.project-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.project-meta {
+  margin: 0.25rem 0 1.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.project-text { font-size: 0.875rem; line-height: 1.35; color: var(--text); }
+.project-text p { margin-bottom: 0.85em; }
+.project-text p + p { text-indent: 3ch; }   /* rientro dal 2° paragrafo in poi */
+
+.gallery { display: flex; flex-direction: column; gap: 3rem; }
+
+.gallery figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--muted);
+}
+.gallery figcaption strong { font-style: normal; font-weight: 400; }
+
+
+/* 6. CAROSELLO ------------------------------------------------------------ */
+
+.carousel { position: relative; }
+
+.carousel img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* Senza JavaScript si vede solo la prima immagine */
+.carousel img:not(:first-child) { display: none; }
+html.js .carousel img { display: none; }
+html.js .carousel img.is-active { display: block; }
+
+.carousel-nav {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.5rem;
+}
+.carousel-nav button {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: #333333;
+  cursor: pointer;
+}
+html.dark .carousel-nav button { color: #d1d5db; }
+.carousel-nav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; }
+.carousel-nav[hidden] { display: none; }

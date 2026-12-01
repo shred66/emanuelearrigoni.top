@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Aggiungi un blocco <url> per ogni nuova pagina -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://emanuelearrigoni.top/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://emanuelearrigoni.top/terra-incognita/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+</urlset>

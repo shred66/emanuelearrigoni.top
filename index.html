@@ -1,3 +1,313 @@
 <!DOCTYPE html>
-<img alt="coming soon" src="./soon.png" />
-<!-- funziona tutto... bisogna solo dargli 2 min che si aggiorni -->
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- ===== SEO: cambia questi valori in ogni pagina ===== -->
+    <title>Emanuele Arrigoni — Artist</title>
+    <meta name="description" content="Emanuele Arrigoni is an artist based in Rotterdam working with satellite imagery, publishing and performance. Selected works, exhibitions and CV.">
+    <link rel="canonical" href="https://emanuelearrigoni.top/">
+
+    <!-- Anteprima quando il link viene condiviso (social, WhatsApp...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Emanuele Arrigoni">
+    <meta property="og:title" content="Emanuele Arrigoni — Artist">
+    <meta property="og:description" content="Selected works, exhibitions and CV of artist Emanuele Arrigoni.">
+    <meta property="og:url" content="https://emanuelearrigoni.top/">
+    <meta property="og:image" content="https://emanuelearrigoni.top/images/home/terra-incognita.webp">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Dati strutturati: dicono a Google chi sei -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Emanuele Arrigoni",
+            "url": "https://emanuelearrigoni.top/",
+            "jobTitle": "Artist",
+            "email": "mailto:emanuelearrigoni@protonmail.com",
+            "sameAs": ["https://www.instagram.com/emanuele.arrigoni/"]
+        }
+    </script>
+    <!-- ===== fine SEO ===== -->
+
+    <link rel="icon" href="/images/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="/css/style.css">
+
+    <!-- Applica il tema scuro subito, prima che la pagina appaia -->
+    <script>
+        document.documentElement.classList.add('js');
+        try {
+            if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+    </script>
+    <script src="/js/main.js" defer></script>
+</head>
+
+<body class="page-home">
+
+    <button class="theme-toggle square-btn" type="button" aria-label="Toggle dark mode">
+    <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+  </button>
+
+    <h1 class="visually-hidden">Emanuele Arrigoni — Artist</h1>
+
+    <main class="columns">
+
+        <!-- ================= COLONNA 1: INFO ================= -->
+        <section class="col col--info scroll" aria-labelledby="info-title">
+            <header class="col-header">
+                <h2 class="col-title" id="info-title">Emanuele Arrigoni</h2>
+                <nav class="menu" aria-label="Main">
+                    <button class="menu-btn square-btn" type="button" aria-expanded="false" aria-label="Open menu"><span class="menu-lines"><span></span><span></span><span></span></span></button>
+                    <ul class="menu-list">
+                        <li><a href="/info/">Info</a></li>
+                        <li><a href="/works/">Works</a></li>
+                        <li><a href="/publications/">Publications</a></li>
+                        <li><a href="/cv/">CV</a></li>
+                    </ul>
+                </nav>
+            </header>
+
+            <div class="col-body info">
+                <p>From 45.915204, 9.302641<br>Born 915607800</p>
+                <!-- TODO: sostituisci con la tua bio -->
+                <p><em>Lorem Ipsum dolor sit amet...</em><br><em>I will insert the bio here</em></p>
+                <p>Lives and works in Rotterdam, NL</p>
+
+                <div class="contacts">
+                    <p>CONTACTS</p>
+                    <p><a href="mailto:emanuelearrigoni@protonmail.com">emanuelearrigoni@protonmail.com</a></p>
+                    <p><a href="https://www.instagram.com/emanuele.arrigoni/" rel="me">Instagram</a> (which I barely use)</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================= COLONNA 2: OPERE ================= -->
+        <section class="col col--works scroll" aria-labelledby="works-title">
+            <header class="col-header">
+                <h2 class="col-title" id="works-title">Selected Works</h2>
+                <nav class="menu" aria-label="Main">
+                    <button class="menu-btn square-btn" type="button" aria-expanded="false" aria-label="Open menu"><span class="menu-lines"><span></span><span></span><span></span></span></button>
+                    <ul class="menu-list">
+                        <li><a href="/info/">Info</a></li>
+                        <li><a href="/works/">Works</a></li>
+                        <li><a href="/publications/">Publications</a></li>
+                        <li><a href="/cv/">CV</a></li>
+                    </ul>
+                </nav>
+            </header>
+
+            <div class="col-body">
+                <p class="notice">WEBSITE CURRENTLY UNDER CONSTRUCTION</p>
+
+                <!-- Un'opera = un <article>. Per aggiungerne una copia questo blocco. -->
+                <article class="work-item">
+                    <a href="/terra-incognita/">
+                        <img src="/images/home/terra-incognita.webp" alt="Terra Incognita, satellite image artwork by Emanuele Arrigoni">
+                    </a>
+                    <h3 class="work-title"><a href="/terra-incognita/">Terra Incognita</a></h3>
+                    <p class="work-date">Series, 2024 – ongoing</p>
+                </article>
+
+                <article class="work-item">
+                    <img src="/images/home/limbik-hein.webp" alt="Limbik Hein by Emanuele Arrigoni" loading="lazy">
+                    <h3 class="work-title">Limbik Hein</h3>
+                    <p class="work-date">January 2023 – January 2024</p>
+                </article>
+
+                <article class="work-item">
+                    <img src="/images/home/derive.webp" alt="Derive by Emanuele Arrigoni" loading="lazy">
+                    <h3 class="work-title">Derive</h3>
+                    <p class="work-date">2023</p>
+                </article>
+
+                <article class="work-item">
+                    <img src="/images/home/nabors-7507.webp" alt="Nabors 7507, installation view" loading="lazy">
+                    <h3 class="work-title">Nabors 7507</h3>
+                    <p class="work-date">2022</p>
+                </article>
+            </div>
+        </section>
+
+
+        <!-- ================= COLONNA 3: CV ================= -->
+        <section class="col col--cv scroll" aria-labelledby="cv-title">
+            <header class="col-header">
+                <h2 class="col-title" id="cv-title">CV</h2>
+                <nav class="menu" aria-label="Main">
+                    <button class="menu-btn square-btn" type="button" aria-expanded="false" aria-label="Open menu"><span class="menu-lines"><span></span><span></span><span></span></span></button>
+                    <ul class="menu-list">
+                        <li><a href="/info/">Info</a></li>
+                        <li><a href="/works/">Works</a></li>
+                        <li><a href="/publications/">Publications</a></li>
+                        <li><a href="/cv/">CV</a></li>
+                    </ul>
+                </nav>
+            </header>
+
+            <div class="col-body">
+
+                <!-- Una sezione = <section class="cv-section">.
+             Una voce = <div class="cv-entry"> con anno + testo.
+             Più voci nello stesso anno: più <p> dentro lo stesso div. -->
+
+                <section class="cv-section">
+                    <h3 class="cv-title">Exhibitions</h3>
+
+                    <h4 class="cv-subtitle">Solo Shows</h4>
+                    <div class="cv-entry">
+                        <span>2026</span>
+                        <div>
+                            <p>Terra Incognita<br>Some Other Space, Rotterdam, NL</p>
+                        </div>
+                    </div>
+
+                    <h4 class="cv-subtitle">Collective Shows</h4>
+                    <div class="cv-entry">
+                        <span>2026</span>
+                        <div>
+                            <p>Huius Mundi<br>Curated by Gabriele Perretta, IUMBO Gallery, Bologna, IT</p>
+                        </div>
+                    </div>
+                    <div class="cv-entry">
+                        <span>2025</span>
+                        <div>
+                            <p>A_Mazing_Machine[s]: Wordscapes To Liberate Language<br>Worm UBIK, Rotterdam, NL</p>
+                            <p>Interstizi<br>Bi-personal together with Leonardo Maurizio, curated by Camilla Gilardi, Spazio Parallelo, Milano, IT</p>
+                        </div>
+                    </div>
+                    <div class="cv-entry">
+                        <span>2024</span>
+                        <div>
+                            <p>Planiverso, se il nostro spazio fosse l'ombra di un altro?<br>Curated by Gabriele Perretta, Archeological Museum “O. Nardini”, Velletri, IT</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cv-section">
+                    <h3 class="cv-title">Other</h3>
+                    <div class="cv-entry">
+                        <span>2025<br>2026</span>
+                        <div>
+                            <p><strong><a href="https://sos.nospace.at/">Some Other Space</a></strong><br>Owner and director of the interdisciplinary artist run space in Rotterdam, NL<br>Co-curated by Claudio Castro Chaponan</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cv-section">
+                    <h3 class="cv-title">Performances</h3>
+                    <div class="cv-entry">
+                        <span>2026</span>
+                        <div>
+                            <p>WME - Extratonal #10, Varia, Rotterdam, NL</p>
+                            <p>Buiten Kasteel - performance with interactive visuals driven from the audience<br>ARS Electronica Festival, Linz, AT</p>
+                            <p>WME - Private performance for École Nationale Supérieure des Arts Visuels de La Cambre, Piet Zwart Institute, Rotterdam, NL</p>
+                            <p>WME - Potato publishing Print Camp, Linz, AT</p>
+                            <p>WME - Musical Sketches, Semmelweisklinik, Wien, AT</p>
+                        </div>
+                    </div>
+                    <div class="cv-entry">
+                        <span>2025</span>
+                        <div>
+                            <p>WME - Explorations in potential musicality, Worm UBIK, Rotterdam, NL</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cv-section">
+                    <h3 class="cv-title">Press</h3>
+                    <div class="cv-entry">
+                        <span>2025</span>
+                        <div>
+                            <p>Inquiry into Artificial Intelligence – Potentials and Limits (IV), by Luciano Marucci, Juliet n.222, April</p>
+                        </div>
+                    </div>
+                    <div class="cv-entry">
+                        <span>2024</span>
+                        <div>
+                            <p>The Planiverse, by Roberto Sala, Segno n.297, 21 September</p>
+                        </div>
+                    </div>
+                    <div class="cv-entry">
+                        <span>2023</span>
+                        <div>
+                            <p>Limbik Hein and Medialism: A knot of the knots, dialogue with Gabriele Perretta, Curated by Banksy_, Segno Online, 28 July 2023</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cv-section">
+                    <h3 class="cv-title">Public talks</h3>
+                    <div class="cv-entry">
+                        <span>2026</span>
+                        <div>
+                            <p>QUANTUM C.O.M. - New generative &amp; media intelligences,<br>Brera International Center, Milano, IT</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cv-section">
+                    <h3 class="cv-title">Workshops</h3>
+                    <div class="cv-entry">
+                        <span>2026</span>
+                        <div>
+                            <p>Drawing with "obsolete" devices: discovering pen plotters - w/ Claudio Castro Chaponan, Internet Archive Europe, Amsterdam, NL</p>
+                            <p>Can you read this? #3<br>Piet Zwart Institute, Rotterdam, NL</p>
+                            <p>Can you read this? #2<br>Luddite Camp, Pärnu, EE</p>
+                            <p>Can you read this? #1<br>KlankSchool, Catu, Rotterdam, NL</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cv-section">
+                    <h3 class="cv-title">Residencies</h3>
+                    <div class="cv-entry">
+                        <span>2026</span>
+                        <div>
+                            <p>Writing Machines Ensemble in Musical Sketches<br>Emanuele Arrigoni &amp; Claudio Castro Chaponan, SemmelweisKlinik, Wien, AT</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cv-section">
+                    <h3 class="cv-title">Education</h3>
+                    <div class="cv-entry">
+                        <span>2027</span>
+                        <div>
+                            <p><a href="https://xpub.nl/" target="_blank" rel="noopener">Master of Fine Arts and Design in Experimental Publishing</a><br>Piet Zwart Institute, Rotterdam, NL</p>
+                        </div>
+                    </div>
+                    <div class="cv-entry">
+                        <span>2023</span>
+                        <div>
+                            <p>BA New Technologies of Art<br>Accademia di Belle Arti di Brera, Milano, IT</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="cv-section">
+                    <h3 class="cv-title">Exhibition design</h3>
+                    <div class="cv-entry">
+                        <span>2025</span>
+                        <div>
+                            <p><a href="https://www.madrenapoli.it/mostre/euforia-tomaso-binga/">Euforia, Tomaso Binga solo exhibition, MADRE Napoli</a>, IT - Designed with <a href="https://www.instagram.com/rio__grande/">Rio Grande</a> Collective.</p>
+                            <p><a href="https://www.paoloventura.com/">Paolo Ventura solo exhibition</a> [TBA 2027], Palazzo Reale, Milano, IT</p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </section>
+
+    </main>
+</body>
+
+</html>

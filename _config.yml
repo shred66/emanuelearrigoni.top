@@ -1,0 +1,4 @@
+# Impostazioni per GitHub Pages: questi file restano nel repository ma non vengono pubblicati.
+# (Anche le cartelle che iniziano con "_" non vengono pubblicate.)
+exclude:
+  - README.md
