@@ -325,10 +325,12 @@ html.dark .theme-toggle .icon-moon {
 }
 
 
-/* In homepage il pulsante sta a sinistra del menu della colonna */
+/* night mode */
 
-.page-home .theme-toggle {
-    right: calc(var(--pad) + 26px + 10px);
+@media (max-width: 991.98px) {
+    .page-home .theme-toggle {
+        position: static;
+    }
 }
 
 
