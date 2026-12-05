@@ -331,8 +331,10 @@ html.dark .theme-toggle .icon-moon {
     .page-home .theme-toggle {
         position: static;
     }
-    /* Home: l'header della prima colonna sta sopra gli altri, così il pulsante tema resta visibile */
 }
+
+
+/* Home: l'header della prima colonna sta sopra gli altri, così il pulsante tema resta visibile */
 
 .page-home .col--info .col-header {
     z-index: 11;
