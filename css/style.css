@@ -674,3 +674,16 @@ html.dark .carousel-nav button {
 .carousel-nav[hidden] {
     display: none;
 }
+
+
+/* Croce latina */
+
+.cross {
+    display: inline-block;
+    width: 0.6em;
+    height: 1em;
+    vertical-align: -0.1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+}
