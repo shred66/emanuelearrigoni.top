@@ -332,9 +332,10 @@ html.dark .theme-toggle .icon-moon {
         position: static;
     }
     /* Home: l'header della prima colonna sta sopra gli altri, così il pulsante tema resta visibile */
-    .page-home .col--info .col-header {
-        z-index: 11;
-    }
+}
+
+.page-home .col--info .col-header {
+    z-index: 11;
 }
 
 
