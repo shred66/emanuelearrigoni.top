@@ -47,6 +47,14 @@ document.querySelectorAll('.carousel').forEach((carousel) => {
 
     slides[0].classList.add('is-active');
 
+    // Bordo delle frecce: sotto ogni freccia aggiunge una copia più spessa
+    // (colore e spessore in style.css → .arrow-border)
+    carousel.querySelectorAll('.carousel-nav path').forEach((path) => {
+        const border = path.cloneNode();
+        border.classList.add('arrow-border');
+        path.before(border);
+    });
+
     // Una sola immagine: niente frecce e niente clic
     if (slides.length < 2) {
         if (nav) nav.hidden = true;

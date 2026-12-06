@@ -655,6 +655,9 @@ html.js .carousel img.is-active {
     padding: 0.5rem;
 }
 
+
+/* frecce carosello */
+
 .carousel-nav button {
     display: inline-flex;
     width: 24px;
@@ -664,20 +667,34 @@ html.js .carousel img.is-active {
     padding: 0;
     background: transparent;
     border: 0;
-    color: #1913ba;
     cursor: pointer;
+    --arrow: #111111;
+    /* freccia, modalità giorno */
+    --arrow-border: rgba(255, 255, 255, 0.9);
+    /* bordo, modalità giorno */
 }
 
 html.dark .carousel-nav button {
-    color: #1913ba;
+    --arrow: #f3f4f6;
+    /* freccia, modalità notte */
+    --arrow-border: rgba(0, 0, 0, 0.9);
+    /* bordo, modalità notte */
 }
 
 .carousel-nav svg {
     width: 16px;
     height: 16px;
     fill: none;
-    stroke: currentColor;
+    stroke: var(--arrow);
     stroke-width: 1.75;
+}
+
+.carousel-nav .arrow-border {
+    stroke: var(--arrow-border);
+    stroke-width: 3;
+    /* cambia qua per spessore bordo frecce. più alto = bordo più spesso */
+    stroke-linecap: square;
+    /* chiude il bordo anche sulle punte */
 }
 
 .carousel-nav[hidden] {
