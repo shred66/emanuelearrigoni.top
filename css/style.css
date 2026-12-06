@@ -664,12 +664,12 @@ html.js .carousel img.is-active {
     padding: 0;
     background: transparent;
     border: 0;
-    color: #333333;
+    color: #1913ba;
     cursor: pointer;
 }
 
 html.dark .carousel-nav button {
-    color: #d1d5db;
+    color: #1913ba;
 }
 
 .carousel-nav svg {
