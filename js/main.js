@@ -73,6 +73,12 @@ document.querySelectorAll('.carousel').forEach((carousel) => {
     if (prevBtn) prevBtn.addEventListener('click', () => show(current - 1));
     if (nextBtn) nextBtn.addEventListener('click', () => show(current + 1));
 
+    // Appena la prima immagine è caricata, scarica in sottofondo anche le altre
+    // del carosello: così cliccando "avanti" sono già pronte.
+    const preloadRest = () => slides.forEach((img) => { img.loading = 'eager'; });
+    if (slides[0].complete) preloadRest();
+    else slides[0].addEventListener('load', preloadRest, { once: true });
+
     // true se il punto (x) è nella metà sinistra dell'immagine visibile
     const isLeftHalf = (x) => {
         const r = slides[current].getBoundingClientRect();
