@@ -370,6 +370,11 @@ html.dark .theme-toggle .icon-moon {
 
 .col-body {
     padding: var(--pad);
+    margin: 0;
+    font-family: var(--font);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text);
 }
 
 
