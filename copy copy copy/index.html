@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- ===== SEO ===== -->
+    <title>...opy copy copy co... — Emanuele Arrigoni</title>
+    <meta name="description" content="...opy copy copy co... is an artwork that shows the limitations of printers">
+    <link rel="canonical" href="https://emanuelearrigoni.top/limbik-hein/">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Emanuele Arrigoni">
+    <meta property="og:title" content="...opy copy copy co... — Emanuele Arrigoni">
+    <meta property="og:description" content="...opy copy copy co... is an artwork that shows the limitations of printers">
+    <meta property="og:url" content="https://emanuelearrigoni.top/limbik-hein/">
+    <meta property="og:image" content="https://emanuelearrigoni.top/images/limbik-hein/emanuele arrigoni_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "CreativeWorkSeries",
+            "name": "...opy copy copy co...",
+            "url": "https://emanuelearrigoni.top/limbik-hein/",
+            "startDate": "2026",
+            "creator": {
+                "@type": "Person",
+                "name": "Emanuele Arrigoni",
+                "url": "https://emanuelearrigoni.top/"
+            }
+        }
+    </script>
+    <!-- ===== SEO ===== -->
+
+    <link rel="icon" href="/images/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="/css/style.css">
+    <script>
+        document.documentElement.classList.add('js');
+        try {
+            if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+        // Grana dell'alluminio con inclinazione casuale (da 0.2° a 8°, a destra o a sinistra)
+        // Grana dell'alluminio: inclinazione (da 0.2° a 8°) e intensità (da 0.07 a 0.12) casuali.
+        // Su telefono usa una versione più leggera, che si disegna circa 5 volte più in fretta.
+        (function() {
+            var deg = (0.2 + Math.random() * 7.8) * (Math.random() < 0.5 ? -1 : 1);
+            var grain = 0.07 + Math.random() * 0.05;
+            var small = window.innerWidth < 992;
+            var tile = small ? 800 : 1600; // dimensione del riquadro che si ripete
+            var octaves = small ? 1 : 2; // livelli di dettaglio della grana
+            var rect = tile * 1.5,
+                off = tile * 0.25,
+                c = tile / 2;
+            var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + tile + "' height='" + tile + "'>" +
+                "<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.004 0.9' numOctaves='" + octaves + "' seed='4'/>" +
+                "<feColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 " + grain.toFixed(3) + "'/></filter>" +
+                "<rect x='-" + off + "' y='-" + off + "' width='" + rect + "' height='" + rect + "' filter='url(#n)' transform='rotate(" + deg.toFixed(2) + " " + c + " " + c + ")'/></svg>";
+            document.documentElement.style.setProperty('--alu-grain', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+        })();
+    </script>
+    <script src="/js/main.js" defer></script>
+</head>
+
+<body class="page-project">
+
+    <button class="theme-toggle square-btn" type="button" aria-label="Toggle dark mode">
+    <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+  </button>
+
+    <header class="topbar">
+        <a href="/">Emanuele Arrigoni</a>
+    </header>
+
+    <main class="project">
+
+        <!-- ================= TESTO ================= -->
+        <section class="project-col project-col--text scroll">
+            <h1 class="project-title">...opy copy copy co...</h1>
+            <p class="project-meta">2026</p>
+
+            <div class="project-text">
+                <p>Inspired by Lucier's <em>I Am Sitting in a Room</em>, the work tests the limitations of digital and mechanical copying reproduction.</p>
+                <p>Starting from a fully black sheet, each photocopied outcome has been recopied to see with no expectations what was going to happen. It emerged a destruction by deterioration until reaching a fully white sheet.</p>
+                <p></p>
+            </div>
+
+            <!-- <div class="project-text-2">
+                <p>-</p>
+                <p></p>
+            </div> -->
+
+            <!-- <div class="project-text-bottom-details">
+                <p></p>
+            </div> -->
+
+        </section>
+
+        <!-- ================= GALLERIA ================= -->
+        <section class="project-col scroll" aria-label="Works">
+            <div class="gallery">
+
+                <figure>
+                    <div class="carousel">
+                        <img src="/images/copy copy copy/Emanuele Arrigoni_opy copy copy co_2026_Black toner on 174 A4 sheets_750x198cm_1.webp" alt="Emanuele Arrigoni, ...opy copy copy co..., 2026, Black toner on 174 A4 sheets, 750 x 198 cm">
+                        <img src="/images/copy copy copy/Emanuele Arrigoni_opy copy copy co_2026_Black toner on 174 A4 sheets_750x198cm_2.webp" alt="Emanuele Arrigoni, ...opy copy copy co..., 2026, Black toner on 174 A4 sheets, 750 x 198 cm" loading="lazy">
+                        <img src="/images/copy copy copy/Emanuele Arrigoni_opy copy copy co_2026_Black toner on 174 A4 sheets_750x198cm_3.webp" alt="Emanuele Arrigoni, ...opy copy copy co..., 2026, Black toner on 174 A4 sheets, 750 x 198 cm" loading="lazy">
+                        <img src="/images/copy copy copy/Emanuele Arrigoni_opy copy copy co_2026_Black toner on 174 A4 sheets_750x198cm_4.webp" alt="Emanuele Arrigoni, ...opy copy copy co..., 2026, Black toner on 174 A4 sheets, 750 x 198 cm" loading="lazy">
+                        <img src="/images/copy copy copy/Emanuele Arrigoni_opy copy copy co_2026_Black toner on 174 A4 sheets_750x198cm_7.webp" alt="Emanuele Arrigoni, ...opy copy copy co..., 2026, Black toner on 174 A4 sheets, 750 x 198 cm" loading="lazy">
+                        <img src="/images/copy copy copy/Emanuele Arrigoni_opy copy copy co_2026_Black toner on 174 A4 sheets_750x198cm_8.webp" alt="Emanuele Arrigoni, ...opy copy copy co..., 2026, Black toner on 174 A4 sheets, 750 x 198 cm" loading="lazy">
+                        <img src="/images/copy copy copy/Emanuele Arrigoni_opy copy copy co_2026_Black toner on 174 A4 sheets_750x198cm_6.webp" alt="Emanuele Arrigoni, ...opy copy copy co..., 2026, Black toner on 174 A4 sheets, 750 x 198 cm" loading="lazy">
+                        <img src="/images/copy copy copy/Emanuele Arrigoni_opy copy copy co_2026_Black toner on 174 A4 sheets_750x198cm_5.webp" alt="Emanuele Arrigoni, ...opy copy copy co..., 2026, Black toner on 174 A4 sheets, 750 x 198 cm" loading="lazy">
+
+
+                        <div class="carousel-nav">
+                            <button class="prev" type="button" aria-label="Previous image"><svg viewBox="0 0 16 16"><path d="M10 12L4 8L10 4"/></svg></button>
+                            <button class="next" type="button" aria-label="Next image"><svg viewBox="0 0 16 16"><path d="M6 4L12 8L6 12"/></svg></button>
+                        </div>
+                    </div>
+                    <figcaption><strong>...opy copy copy co...</strong><br>2026, Black toner on 174 A4 sheets<br>Using a Canon ImageRUNNER advance dx C58601<br>On view: 750 x 198 cm - 21 x 29,7 cm each</figcaption>
+                </figure>
+
+                <figure>
+                    <div class="carousel">
+                        <video src="/images/copy copy copy/Emanuele Arrigoni_opy copy copy co_2026_Black toner on 174 .mp4" width="1000" height="1414" autoplay muted loop playsinline></video>
+                        <img src="/images/copy copy copy/Emanuele Arrigoni_opy copy copy co_2026_Black toner on 174 A4 sheets_sheet 1.webp" alt="Emanuele Arrigoni, ...opy copy copy co..., 2026, Black toner on 174 A4 sheets, 750 x 198 cm" loading="lazy">
+                        <img src="/images/copy copy copy/Emanuele Arrigoni_opy copy copy co_2026_Black toner on 174 A4 sheets_sheet 14.webp" alt="Emanuele Arrigoni, ...opy copy copy co..., 2026, Black toner on 174 A4 sheets, 750 x 198 cm" loading="lazy">
+                        <img src="/images/copy copy copy/Emanuele Arrigoni_opy copy copy co_2026_Black toner on 174 A4 sheets_sheet 40.webp" alt="Emanuele Arrigoni, ...opy copy copy co..., 2026, Black toner on 174 A4 sheets, 750 x 198 cm" loading="lazy">
+                        <img src="/images/copy copy copy/Emanuele Arrigoni_opy copy copy co_2026_Black toner on 174 A4 sheets_sheet 66.webp" alt="Emanuele Arrigoni, ...opy copy copy co..., 2026, Black toner on 174 A4 sheets, 750 x 198 cm" loading="lazy">
+                        <img src="/images/copy copy copy/Emanuele Arrigoni_opy copy copy co_2026_Black toner on 174 A4 sheets_sheet 92.webp" alt="Emanuele Arrigoni, ...opy copy copy co..., 2026, Black toner on 174 A4 sheets, 750 x 198 cm" loading="lazy">
+                        <img src="/images/copy copy copy/Emanuele Arrigoni_opy copy copy co_2026_Black toner on 174 A4 sheets_sheet 118.webp" alt="Emanuele Arrigoni, ...opy copy copy co..., 2026, Black toner on 174 A4 sheets, 750 x 198 cm" loading="lazy">
+                        <img src="/images/copy copy copy/Emanuele Arrigoni_opy copy copy co_2026_Black toner on 174 A4 sheets_sheet 144.webp" alt="Emanuele Arrigoni, ...opy copy copy co..., 2026, Black toner on 174 A4 sheets, 750 x 198 cm" loading="lazy">
+                        <img src="/images/copy copy copy/Emanuele Arrigoni_opy copy copy co_2026_Black toner on 174 A4 sheets_sheet 171.webp" alt="Emanuele Arrigoni, ...opy copy copy co..., 2026, Black toner on 174 A4 sheets, 750 x 198 cm" loading="lazy">
+
+                        <div class="carousel-nav">
+                            <button class="prev" type="button" aria-label="Previous image"><svg viewBox="0 0 16 16"><path d="M10 12L4 8L10 4"/></svg></button>
+                            <button class="next" type="button" aria-label="Next image"><svg viewBox="0 0 16 16"><path d="M6 4L12 8L6 12"/></svg></button>
+                        </div>
+                    </div>
+                    <figcaption><strong>...opy copy copy co...</strong><br>Selected sheets: 1, 14, 40, 66, 92, 118, 144, 171<br>21 x 29,7 cm each</figcaption>
+                </figure>
+
+
+
+            </div>
+        </section>
+
+    </main>
+</body>
+
+</html>

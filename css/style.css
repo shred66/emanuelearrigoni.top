@@ -88,7 +88,8 @@ ul {
     list-style: none;
 }
 
-img {
+img,
+video {
     display: block;
     max-width: 100%;
     height: auto;
@@ -635,7 +636,8 @@ html.dark .theme-toggle .icon-moon {
     position: relative;
 }
 
-.carousel img {
+.carousel img,
+.carousel video {
     width: auto;
     max-width: 100%;
     /* mai più larga della colonna */
@@ -646,15 +648,17 @@ html.dark .theme-toggle .icon-moon {
 
 /* Senza JavaScript si vede solo la prima immagine */
 
-.carousel img:not(:first-child) {
+.carousel :is(img,
+video):not(:first-child) {
     display: none;
 }
 
-html.js .carousel img {
+html.js .carousel :is(img,
+video) {
     display: none;
 }
 
-html.js .carousel img.is-active {
+html.js .carousel .is-active {
     display: block;
 }
 
@@ -724,4 +728,77 @@ html.dark .carousel-nav button {
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
+}
+
+
+/* 7. LIGHTBOX (immagine in grande) ---------------------------------------- */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.95);
+    /* sfondo scuro semitrasparente */
+    cursor: zoom-out;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--dur) var(--ease), visibility var(--dur) var(--ease);
+}
+
+.lightbox.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-media img,
+.lightbox-media video {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 92vw;
+    /* spazio libero ai lati */
+    max-height: 92vh;
+    /* spazio libero sopra e sotto */
+    cursor: default;
+}
+
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.lightbox-prev {
+    left: 0.5rem;
+}
+
+.lightbox-next {
+    right: 0.5rem;
+}
+
+.lightbox.is-single .lightbox-prev,
+.lightbox.is-single .lightbox-next {
+    display: none;
+}
+
+.lightbox svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: #f3f4f6;
+    /* frecce chiare sullo sfondo scuro */
+    stroke-width: 1.75;
 }
